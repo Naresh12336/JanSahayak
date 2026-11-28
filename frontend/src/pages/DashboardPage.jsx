@@ -4,10 +4,30 @@ import { PrivacyNotice } from "../components/PrivacyNotice";
 import { RecentActivity } from "../components/RecentActivity";
 import { ServiceCard } from "../components/ServiceCard";
 
-export function DashboardPage({ t, services, loading, error, voiceStatus, onRetry }) {
+export function DashboardPage({
+  t,
+  services,
+  loading,
+  error,
+  voiceStatus,
+  onRetry,
+  voiceLanguage,
+  setVoiceLanguage,
+  voiceLanguages,
+  voiceLanguagesLoading,
+  voiceLanguagesError,
+}) {
   return (
     <div className="space-y-10">
-      <HeroWelcome t={t} voiceStatus={voiceStatus} />
+      <HeroWelcome
+        t={t}
+        voiceStatus={voiceStatus}
+        voiceLanguage={voiceLanguage}
+        setVoiceLanguage={setVoiceLanguage}
+        voiceLanguages={voiceLanguages}
+        voiceLanguagesLoading={voiceLanguagesLoading}
+        voiceLanguagesError={voiceLanguagesError}
+      />
 
       <section id="services" aria-labelledby="services-heading">
         <div className="mb-6 flex flex-col gap-1">

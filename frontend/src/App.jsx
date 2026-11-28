@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
@@ -8,9 +9,40 @@ import { PrivacyPage } from "./pages/PrivacyPage";
 import { ServicePlaceholderPage } from "./pages/ServicePlaceholderPage";
 
 export default function App() {
-  const { language, setLanguage, t, supportedLanguages } = useLanguage();
-  const { services, loading, error, backendStatus, voiceStatus, reload } =
-    useServices();
+  const {
+    language,
+    setLanguage,
+    t,
+    supportedLanguages,
+    voiceLanguage,
+    setVoiceLanguage,
+    voiceLanguages,
+    voiceLanguagesLoading,
+    voiceLanguagesError,
+  } = useLanguage();
+
+  const {
+    services,
+    loading,
+    error,
+    backendStatus,
+    voiceStatus,
+    reload,
+  } = useServices();
+
+  const dashboardProps = {
+    t,
+    services,
+    loading,
+    error,
+    voiceStatus,
+    onRetry: reload,
+    voiceLanguage,
+    setVoiceLanguage,
+    voiceLanguages,
+    voiceLanguagesLoading,
+    voiceLanguagesError,
+  };
 
   return (
     <BrowserRouter>
@@ -27,34 +59,27 @@ export default function App() {
           <Routes>
             <Route
               path="/"
-              element={
-                <DashboardPage
-                  t={t}
-                  services={services}
-                  loading={loading}
-                  error={error}
-                  voiceStatus={voiceStatus}
-                  onRetry={reload}
-                />
-              }
+              element={<DashboardPage {...dashboardProps} />}
             />
+
             <Route
               path="/services/:slug"
-              element={<ServicePlaceholderPage t={t} services={services} />}
-            />
-            <Route path="/privacy" element={<PrivacyPage t={t} />} />
-            <Route
-              path="*"
               element={
-                <DashboardPage
+                <ServicePlaceholderPage
                   t={t}
                   services={services}
-                  loading={loading}
-                  error={error}
-                  voiceStatus={voiceStatus}
-                  onRetry={reload}
                 />
               }
+            />
+
+            <Route
+              path="/privacy"
+              element={<PrivacyPage t={t} />}
+            />
+
+            <Route
+              path="*"
+              element={<DashboardPage {...dashboardProps} />}
             />
           </Routes>
         </main>

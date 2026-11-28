@@ -1,3 +1,4 @@
+
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"
 ).replace(/\/$/, "");
@@ -19,9 +20,11 @@ async function requestJson(path, options = {}) {
   if (!response.ok) {
     const message =
       data?.error?.message || `Request failed with status ${response.status}`;
+
     const error = new Error(message);
     error.status = response.status;
     error.code = data?.error?.code || "api_error";
+
     throw error;
   }
 
@@ -42,6 +45,16 @@ export function fetchServices() {
 
 export function fetchServiceBySlug(slug) {
   return requestJson(`/api/v1/services/${encodeURIComponent(slug)}`);
+}
+
+export async function fetchLanguages() {
+  const data = await requestJson("/api/v1/languages");
+
+  if (!Array.isArray(data?.languages)) {
+    throw new Error("Invalid language catalogue response");
+  }
+
+  return data.languages;
 }
 
 export { API_BASE_URL };

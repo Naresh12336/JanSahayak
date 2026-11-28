@@ -1,6 +1,15 @@
+
 import { VoiceConsole } from "./VoiceConsole";
 
-export function HeroWelcome({ t, voiceStatus }) {
+export function HeroWelcome({
+  t,
+  voiceStatus,
+  voiceLanguage,
+  setVoiceLanguage,
+  voiceLanguages,
+  voiceLanguagesLoading,
+  voiceLanguagesError,
+}) {
   return (
     <section
       aria-labelledby="welcome-heading"
@@ -25,19 +34,27 @@ export function HeroWelcome({ t, voiceStatus }) {
 
           <div className="mt-6 flex flex-wrap gap-2 text-xs font-medium text-navy-800">
             <span className="rounded-md border border-slate-200 bg-white px-3 py-1.5">
-              English
+              {voiceLanguagesLoading
+                ? "Loading language catalogue..."
+                : `${voiceLanguages.length} languages in catalogue`}
             </span>
+
             <span className="rounded-md border border-slate-200 bg-white px-3 py-1.5">
-              हिन्दी (Hindi)
-            </span>
-            <span className="rounded-md border border-slate-200 bg-white px-3 py-1.5">
-              मराठी (Marathi)
+              English · हिन्दी · मराठी interface
             </span>
           </div>
         </div>
 
         <div className="lg:col-span-5">
-          <VoiceConsole t={t} voiceStatus={voiceStatus} />
+          <VoiceConsole
+            t={t}
+            voiceStatus={voiceStatus}
+            voiceLanguage={voiceLanguage}
+            setVoiceLanguage={setVoiceLanguage}
+            voiceLanguages={voiceLanguages}
+            voiceLanguagesLoading={voiceLanguagesLoading}
+            voiceLanguagesError={voiceLanguagesError}
+          />
         </div>
       </div>
     </section>
