@@ -18,7 +18,11 @@ class ServiceModule(BaseModel):
         description="Planned capabilities for upcoming implementation phases",
     )
     supported_languages: list[str] = Field(
-        default_factory=lambda: ["en", "hi", "mr"],
+        default_factory=list,
+        description=(
+            "Languages included in the JanSahayak catalogue. "
+            "This does not imply operational ASR or TTS support."
+        ),
     )
 
 

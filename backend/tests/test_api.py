@@ -61,9 +61,13 @@ def test_health_endpoint(test_client: TestClient) -> None:
 def test_api_v1_root(test_client: TestClient) -> None:
     response = test_client.get("/api/v1/")
     assert response.status_code == 200
+
     data = response.json()
+
     assert data["status"] == "operational"
-    assert data["supported_languages"] == ["en", "hi", "mr"]
+    assert len(data["supported_languages"]) == 23
+    assert len(set(data["supported_languages"])) == 23
+    assert data["endpoints"]["languages"] == "/api/v1/languages"
     assert data["voice_status"]["configured"] is False
 
 
@@ -119,3 +123,81 @@ def test_models_store_non_sensitive_workflow_session() -> None:
         assert session.user_id == user.id
         assert session.service_slug == "government-application-assistant"
         assert session.language == "hi"
+
+def test_list_languages_returns_23_entries(test_client: TestClient) -> None:
+    response = test_client.get("/api/v1/languages")
+
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["count"] == 23
+    assert len(data["languages"]) == 23
+
+
+def test_language_codes_are_unique(test_client: TestClient) -> None:
+    response = test_client.get("/api/v1/languages")
+
+    languages = response.json()["languages"]
+    codes = [language["code"] for language in languages]
+
+    assert len(codes) == len(set(codes))
+
+
+def test_all_languages_have_initial_catalogue_status(
+    test_client: TestClient,
+) -> None:
+    response = test_client.get("/api/v1/languages")
+
+    languages = response.json()["languages"]
+
+    for language in languages:
+        assert language["status"] == "catalogue_only"
+        assert language["asr_available"] is False
+        assert language["tts_available"] is False
+        assert language["name"]
+        assert language["native_name"]
+        assert language["scripts"]
+
+
+def test_language_catalogue_contains_expected_languages(
+    test_client: TestClient,
+) -> None:
+    response = test_client.get("/api/v1/languages")
+
+    languages = response.json()["languages"]
+    codes = {language["code"] for language in languages}
+
+    expected_codes = {
+        "en", "as", "bn", "brx", "doi", "gu", "hi", "kn",
+        "ks", "kok", "mai", "ml", "mni", "mr", "ne", "or",
+        "pa", "sa", "sat", "sd", "ta", "te", "ur",
+    }
+
+    assert codes == expected_codes
+
+
+def test_api_root_lists_all_catalogue_languages(
+    test_client: TestClient,
+) -> None:
+    response = test_client.get("/api/v1/")
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert len(data["supported_languages"]) == 23
+    assert len(set(data["supported_languages"])) == 23
+    assert data["endpoints"]["languages"] == "/api/v1/languages"
+
+
+def test_all_services_reference_language_catalogue(
+    test_client: TestClient,
+) -> None:
+    response = test_client.get("/api/v1/services")
+
+    assert response.status_code == 200
+
+    for service in response.json()["services"]:
+        assert len(service["supported_languages"]) == 23
+        assert "en" in service["supported_languages"]
+        assert "hi" in service["supported_languages"]
+        assert "mr" in service["supported_languages"]

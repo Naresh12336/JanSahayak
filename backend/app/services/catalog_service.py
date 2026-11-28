@@ -1,6 +1,11 @@
 """Catalog of the six planned JanSahayak service modules."""
 
 from app.schemas.service import ServiceModule
+from app.services.language_service import get_supported_languages
+
+_CATALOGUE_LANGUAGE_CODES = [
+    language.code for language in get_supported_languages()
+]
 
 _PLANNED_SERVICES: tuple[ServiceModule, ...] = (
     ServiceModule(
@@ -19,6 +24,7 @@ _PLANNED_SERVICES: tuple[ServiceModule, ...] = (
             "Eligibility & checklist preparation",
             "Multilingual application summary before submission",
         ],
+        supported_languages=_CATALOGUE_LANGUAGE_CODES,
     ),
     ServiceModule(
         id="civic-grievance-assistant",
@@ -36,6 +42,7 @@ _PLANNED_SERVICES: tuple[ServiceModule, ...] = (
             "Department & category classification",
             "Grievance reference tracking",
         ],
+        supported_languages=_CATALOGUE_LANGUAGE_CODES,
     ),
     ServiceModule(
         id="record-and-transaction-verification",
@@ -53,6 +60,7 @@ _PLANNED_SERVICES: tuple[ServiceModule, ...] = (
             "Transaction status explanation",
             "Consent-driven record lookup workflows",
         ],
+        supported_languages=_CATALOGUE_LANGUAGE_CODES,
     ),
     ServiceModule(
         id="scheme-discovery-and-registration",
@@ -70,6 +78,7 @@ _PLANNED_SERVICES: tuple[ServiceModule, ...] = (
             "Benefit & requirement comparison",
             "Guided registration preparation",
         ],
+        supported_languages=_CATALOGUE_LANGUAGE_CODES,
     ),
     ServiceModule(
         id="identity-and-document-manager",
@@ -87,6 +96,7 @@ _PLANNED_SERVICES: tuple[ServiceModule, ...] = (
             "Consent-first verification prompts",
             "Zero unnecessary retention of sensitive identifiers",
         ],
+        supported_languages=_CATALOGUE_LANGUAGE_CODES,
     ),
     ServiceModule(
         id="government-obligations-and-benefits-tracker",
@@ -104,6 +114,7 @@ _PLANNED_SERVICES: tuple[ServiceModule, ...] = (
             "Disbursement schedule overview",
             "Voice-accessible status summaries",
         ],
+        supported_languages=_CATALOGUE_LANGUAGE_CODES,
     ),
 )
 
